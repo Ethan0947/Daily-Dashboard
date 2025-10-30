@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>房仲工作時程規劃</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <h1>房仲工作時程規劃</h1>
+                <div class="current-datetime">
+                    <span id="currentDate"></span>
+                    <span id="currentTime"></span>
+                </div>
+            </div>
+            <button id="darkModeToggle" class="theme-toggle" aria-label="切換深色模式">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Daily Schedule Section -->
+        <section class="section">
+            <h2 class="section-title">
+                <span class="icon">📅</span>
+                每日基本框架
+            </h2>
+            
+            <div class="timeline">
+                <!-- Core Work A -->
+                <div class="time-block" data-start="9:00" data-end="12:00" data-type="core">
+                    <div class="time-block-header" onclick="toggleBlock(this)">
+                        <div class="time-badge">9:00~12:00</div>
+                        <h3 class="time-block-title">核心工作時段 A</h3>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="time-block-content">
+                        <div class="content-section">
+                            <h4>🎯 目標</h4>
+                            <ul>
+                                <li>看新案件 + 寄信 + 更新表格</li>
+                            </ul>
+                        </div>
+                        <div class="content-section">
+                            <h4>📋 規則</h4>
+                            <ul>
+                                <li>不碰 FB、不碰 DM、不碰任何其他事</li>
+                            </ul>
+                        </div>
+                        <div class="content-section">
+                            <h4>✅ 產出</h4>
+                            <ul>
+                                <li>最少 15 封信、3 個新案件紀錄</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lunch Break -->
+                <div class="time-block" data-start="12:00" data-end="13:00" data-type="break">
+                    <div class="time-block-header" onclick="toggleBlock(this)">
+                        <div class="time-badge">12:00~13:00</div>
+                        <h3 class="time-block-title">午餐 + 休息</h3>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="time-block-content">
+                        <div class="content-section">
+                            <p class="highlight-text">真的休息，不要邊吃邊做其他事</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Field Work -->
+                <div class="time-block" data-start="13:00" data-end="16:00" data-type="field">
+                    <div class="time-block-header" onclick="toggleBlock(this)">
+                        <div class="time-badge">13:00~16:00</div>
+                        <h3 class="time-block-title">現場工作時段</h3>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="time-block-content">
+                        <div class="content-section">
+                            <h4>📍 選項</h4>
+                            <ul>
+                                <li><strong>選項 1:</strong> 派報（固定區域，今天就把這區域搞定）</li>
+                                <li><strong>選項 2:</strong> 駐點（固定時間、固定位置）</li>
+                                <li><strong>選項 3:</strong> 實地拜訪（根據前天的記錄）</li>
+                            </ul>
+                        </div>
+                        <div class="content-section">
+                            <h4>📋 規則</h4>
+                            <ul>
+                                <li>專心做這一件事，不要邊做邊修改 DM</li>
+                            </ul>
+                        </div>
+                        <div class="content-section alternative">
+                            <h4>🔄 替代方案</h4>
+                            <p><strong>如果真的非要拆分：</strong></p>
+                            <ul>
+                                <li><strong>13:00~15:00:</strong> 派報（整整 2 小時，一個區域做完）</li>
+                                <li><strong>15:00~16:00:</strong> 電話回覆 + 整理資料（不是拜訪，是處理白天的客人反應）</li>
+                            </ul>
+                            <p class="note">這樣至少派報是「完整」的，不會半途而廢。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Core Work B -->
+                <div class="time-block" data-start="16:00" data-end="17:30" data-type="core">
+                    <div class="time-block-header" onclick="toggleBlock(this)">
+                        <div class="time-badge">16:00~17:30</div>
+                        <h3 class="time-block-title">核心工作時段 B</h3>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="time-block-content">
+                        <div class="content-section">
+                            <h4>📊 任務</h4>
+                            <ul>
+                                <li>更新表格、跟進客人電話、整理今天拜訪資訊</li>
+                            </ul>
+                        </div>
+                        <div class="content-section">
+                            <h4>📋 規則</h4>
+                            <ul>
+                                <li>只做這個</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Optional Work -->
+                <div class="time-block" data-start="17:30" data-end="18:30" data-type="optional">
+                    <div class="time-block-header" onclick="toggleBlock(this)">
+                        <div class="time-badge">17:30~18:30</div>
+                        <h3 class="time-block-title">輔助工作時段（可選）</h3>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="time-block-content">
+                        <div class="content-section">
+                            <ul>
+                                <li>這時間才可以做 DM、FB 文案</li>
+                                <li class="warning">但每週最多 3 次，不是每天</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flexible Time -->
+                <div class="time-block" data-start="18:30" data-end="23:59" data-type="flexible">
+                    <div class="time-block-header" onclick="toggleBlock(this)">
+                        <div class="time-badge">18:30 以後</div>
+                        <h3 class="time-block-title">駐點 or 自由</h3>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="time-block-content">
+                        <div class="content-section">
+                            <p>根據情況安排駐點或自由時間</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Weekly Plan Section -->
+        <section class="section">
+            <h2 class="section-title">
+                <span class="icon">📆</span>
+                週計畫
+            </h2>
+            
+            <div class="weekly-plan">
+                <!-- Weekdays -->
+                <div class="week-card">
+                    <div class="week-card-header" onclick="toggleWeekCard(this)">
+                        <h3>週一~週四（工作日）</h3>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="week-card-content">
+                        <ul>
+                            <li>派報或駐點為主</li>
+                            <li>核心工作時間鐵定 6-7 小時</li>
+                            <li class="emphasis">DM 和 FB 文案完全不做</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Friday -->
+                <div class="week-card friday">
+                    <div class="week-card-header" onclick="toggleWeekCard(this)">
+                        <h3>週五</h3>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="week-card-content">
+                        <div class="time-section">
+                            <h4>🌅 上午</h4>
+                            <p>整理一週的成果、更新所有表格</p>
+                        </div>
+                        <div class="time-section">
+                            <h4>☀️ 下午</h4>
+                            <p>集中做一整週的 DM 和 FB 文案（3-4 小時搞定）</p>
+                        </div>
+                        <div class="time-section">
+                            <h4>🌙 晚上</h4>
+                            <p>駐點或自由</p>
+                        </div>
+                        <div class="mandatory">
+                            <strong>⚠️ 週五約束必定行程：</strong>
+                            <p>聯繫客人約周末看房屋</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weekend -->
+                <div class="week-card weekend">
+                    <div class="week-card-header" onclick="toggleWeekCard(this)">
+                        <h3>週末</h3>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="week-card-content">
+                        <p>根據情況，可能有駐點、拜訪、帶看</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Rules Section -->
+        <section class="section">
+            <h2 class="section-title">
+                <span class="icon">⚡</span>
+                關鍵規則
+            </h2>
+            
+            <div class="rules-container">
+                <div class="rule-card rule-sacred">
+                    <div class="rule-icon">🚫</div>
+                    <div class="rule-content">
+                        <h3>9:00~16:00 是神聖時間</h3>
+                        <p>除非緊急客戶來電，否則：</p>
+                        <ul>
+                            <li>不看 FB</li>
+                            <li>不做 DM</li>
+                            <li>不修改文案</li>
+                        </ul>
+                        <p class="emphasis">集中在「核心 + 現場」</p>
+                    </div>
+                </div>
+
+                <div class="rule-card rule-focus">
+                    <div class="rule-icon">⚡</div>
+                    <div class="rule-content">
+                        <h3>多工是毒藥</h3>
+                        <p class="highlight-text">2 小時多工等於白費。改成單工。</p>
+                        <p>派報和駐點要有計劃，不要隨興決定</p>
+                    </div>
+                </div>
+
+                <div class="rule-card rule-deadline">
+                    <div class="rule-icon">✅</div>
+                    <div class="rule-content">
+                        <h3>每天 19:00 前必須完成「核心工作」</h3>
+                        <p>駐點可以晚，但開發工作必須在下班前做完記錄</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>保持專注，持續成長 💪</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
